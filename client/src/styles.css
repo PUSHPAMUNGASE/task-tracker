@@ -1,0 +1,193 @@
+:root {
+  --ink: #17233b;
+  --paper: #f3f5f8;
+  --card: #fff;
+  --line: #cfd6e2;
+  --accent: #2747c7;
+  --high: #c2264b;
+  --medium: #c98a00;
+  --low: #3b8a6e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: 1rem;
+}
+
+.auth {
+  max-width: 380px;
+  padding-top: 10vh;
+}
+
+h1 {
+  font-size: 1.6rem;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+header,
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+form,
+label {
+  display: grid;
+  gap: .35rem;
+}
+
+form {
+  gap: 1rem;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+  padding: .6rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  min-width: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 2px solid var(--ink);
+}
+
+.summary button {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: .85rem;
+  padding: .6rem .2rem;
+}
+
+.summary strong {
+  display: block;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.summary [aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1rem 0;
+}
+
+.filters input {
+  flex: 1 1 200px;
+}
+
+.tasks {
+  list-style: none;
+  padding: 0;
+}
+
+.tasks li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--card);
+  border-left: 6px solid var(--low);
+  padding: .8rem 1rem;
+  margin-bottom: .5rem;
+  overflow-wrap: anywhere;
+}
+
+.tasks li.high {
+  border-color: var(--high);
+}
+
+.tasks li.medium {
+  border-color: var(--medium);
+}
+
+.tasks li > div:first-child {
+  min-width: 0;
+}
+
+.tasks p {
+  margin: .25rem 0;
+  white-space: pre-wrap;
+}
+
+.actions {
+  display: flex;
+  gap: .5rem;
+  align-items: start;
+}
+
+.error {
+  color: var(--high);
+}
+
+dialog {
+  width: min(440px, calc(100% - 1rem));
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .tasks li {
+    flex-direction: column;
+  }
+
+  .filters > * {
+    flex: 1 1 100%;
+  }
+
+  .filters input {
+    flex-basis: 100%;
+  }
+}
